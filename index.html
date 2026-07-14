@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriGo — Snacks según lo que necesitas</title>
+<meta name="description" content="NutriGo: la máquina expendedora que organiza los snacks según la necesidad del estudiante, no solo por producto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EEF3E6;--paper-dim:#E3EAD7;--ink:#16261A;--leaf:#3C7A47;--leaf-dark:#28522F;--mango:#FFC53D;--plum:#6B3FA0;--line:rgba(22,38,26,0.14);--radius:14px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.55;overflow-x:hidden;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em;}
+a{color:inherit;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+header{position:sticky;top:0;z-index:50;background:rgba(238,243,230,0.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;}
+.logo-mark{width:30px;height:30px;border-radius:7px;background:var(--leaf);display:grid;place-items:center;}
+.logo-mark svg{width:16px;height:16px;}
+nav ul{list-style:none;display:flex;gap:24px;flex-wrap:wrap;}
+nav a{text-decoration:none;font-size:0.9rem;font-weight:500;opacity:0.85;}
+nav a:hover{opacity:1;}
+.hero{padding:70px 0 40px;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--leaf-dark);background:rgba(60,122,71,0.12);padding:6px 12px;border-radius:100px;margin-bottom:22px;}
+.eyebrow::before{content:"●";color:var(--leaf);font-size:0.6rem;}
+h1.headline{font-size:clamp(2.1rem,4.2vw,3.4rem);font-weight:700;line-height:1.06;margin-bottom:22px;}
+h1.headline em{font-style:normal;color:var(--leaf);}
+.hero p.lead{font-size:1.08rem;max-width:46ch;opacity:0.85;margin-bottom:30px;}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:100px;font-weight:600;font-size:0.95rem;text-decoration:none;border:none;cursor:pointer;transition:transform .15s ease;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--ink);color:var(--paper);}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+
+/* Machine mockup: coin slot + 4 need buttons, matching the real flow */
+.machine{position:relative;background:var(--leaf-dark);border-radius:22px;padding:22px;box-shadow:0 30px 60px -25px rgba(22,38,26,0.45);}
+.machine-top{display:flex;justify-content:space-between;align-items:center;color:var(--paper);padding:2px 6px 16px;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.06em;opacity:0.85;}
+.coin-row{display:flex;align-items:center;gap:10px;background:rgba(238,243,230,0.08);border:1px solid rgba(238,243,230,0.18);border-radius:12px;padding:14px 16px;margin-bottom:12px;color:var(--paper);font-size:0.85rem;}
+.coin-slot{width:26px;height:8px;background:var(--mango);border-radius:3px;flex-shrink:0;}
+.need-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.need-btn{background:var(--paper);border-radius:12px;padding:16px 12px;text-align:center;border:1px solid transparent;transition:transform .18s ease,border-color .18s ease;cursor:default;}
+.need-btn:hover,.need-btn:focus-visible{transform:translateY(-3px);border-color:var(--leaf);}
+.need-btn .icon{font-size:1.5rem;display:block;margin-bottom:6px;}
+.need-btn .name{font-size:0.78rem;font-weight:600;display:block;margin-bottom:2px;}
+.need-btn .snack{font-size:0.68rem;opacity:0.65;}
+.machine-bottom-line{display:flex;justify-content:space-between;margin-top:14px;color:var(--paper);opacity:0.7;font-family:'IBM Plex Mono',monospace;font-size:0.66rem;}
+
+section{padding:64px 0;}
+.section-head{max-width:660px;margin-bottom:40px;}
+.section-head .eyebrow{margin-bottom:16px;}
+h2{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:700;margin-bottom:14px;}
+.section-head p{opacity:0.8;font-size:1rem;}
+
+/* Cómo funciona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.step{background:var(--paper-dim);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;position:relative;}
+.step .num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.8rem;color:var(--leaf-dark);margin-bottom:10px;}
+.step p{font-size:0.92rem;opacity:0.85;}
+
+/* Opciones / necesidades detalladas */
+.options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.option-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;}
+.option-card .head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.option-card .head .ic{font-size:1.6rem;}
+.option-card h3{font-size:1.08rem;}
+.option-card .arrow{font-size:0.85rem;opacity:0.6;margin-bottom:10px;}
+.option-card ul{padding-left:18px;font-size:0.88rem;opacity:0.82;margin-bottom:14px;}
+.option-card li{margin-bottom:4px;}
+.price-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;background:rgba(60,122,71,0.12);color:var(--leaf-dark);padding:5px 12px;border-radius:100px;}
+
+/* Por qué diferente + accesible/renovable/innovador */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;}
+.why-card .mark{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;font-size:1.25rem;}
+.mark.a{background:rgba(255,197,61,0.28);}
+.mark.b{background:rgba(60,122,71,0.18);}
+.mark.c{background:rgba(107,63,160,0.16);}
+.why-card h3{font-size:1.05rem;margin-bottom:9px;}
+.why-card p{font-size:0.9rem;opacity:0.82;}
+.why-card ul{margin-top:10px;padding-left:18px;font-size:0.86rem;opacity:0.82;}
+.why-card li{margin-bottom:4px;}
+
+.diff-banner{background:var(--ink);color:var(--paper);border-radius:20px;padding:36px 40px;margin-top:26px;}
+.diff-banner p{font-size:1.02rem;opacity:0.9;}
+.diff-banner strong{color:var(--mango);}
+
+/* Equipo */
+.team-section{background:var(--paper-dim);border-radius:24px;padding:44px;}
+.team-section .section-head p{opacity:0.75;}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.team-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 16px;text-align:center;}
+.team-card .avatar{width:46px;height:46px;border-radius:50%;background:var(--leaf);margin:0 auto 12px;display:grid;place-items:center;color:var(--paper);font-weight:700;font-family:'Space Grotesk',sans-serif;}
+.team-card .name{font-size:0.88rem;font-weight:600;}
+.grade-tag{text-align:center;margin-top:24px;font-family:'IBM Plex Mono',monospace;font-size:0.8rem;opacity:0.7;}
+
+footer{padding:36px 0 50px;text-align:center;font-size:0.85rem;opacity:0.6;}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:40px;}
+  .steps,.options-grid,.why-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  nav ul{display:none;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap">
+<div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 6V12C4 17 7.5 20.5 12 22C16.5 20.5 20 17 20 12V6L12 2Z" stroke="#EEF3E6" stroke-width="1.6"/></svg></span>NutriGo</div>
+<ul><li><a href="#funciona">Cómo funciona</a></li><li><a href="#opciones">Opciones</a></li><li><a href="#diferente">Por qué es diferente</a></li><li><a href="#equipo">Equipo</a></li></ul>
+</nav>
+</header>
+<main class="wrap">
+
+<section class="hero" id="inicio">
+<div>
+<span class="eyebrow">Proyecto escolar · Alimentación saludable</span>
+<h1 class="headline">Snacks que se eligen según lo que <em>necesitas</em>, no según el antojo.</h1>
+<p class="lead">NutriGo es una máquina expendedora que organiza sus snacks por necesidad del estudiante — concentración, energía, recuperación o un snack ligero — favoreciendo una elección más consciente y saludable.</p>
+<div class="cta-row"><a href="#funciona" class="btn btn-primary">Cómo funciona</a><a href="#diferente" class="btn btn-ghost">Por qué es diferente</a></div>
+</div>
+
+<div class="machine">
+<div class="machine-top"><span>NUTRIGO · UNIDAD 01</span><span>● DISPONIBLE</span></div>
+<div class="coin-row"><span class="coin-slot"></span>Inserta una moneda para empezar</div>
+<div class="need-grid">
+  <div class="need-btn" tabindex="0"><span class="icon">📚</span><span class="name">Concentrarme</span><span class="snack">Mix de frutos secos</span></div>
+  <div class="need-btn" tabindex="0"><span class="icon">⚡</span><span class="name">Más energía</span><span class="snack">Barra de cereal</span></div>
+  <div class="need-btn" tabindex="0"><span class="icon">🏃</span><span class="name">Después del deporte</span><span class="snack">Barra de proteína</span></div>
+  <div class="need-btn" tabindex="0"><span class="icon">🍎</span><span class="name">Snack ligero</span><span class="snack">Fruta deshidratada</span></div>
+</div>
+<div class="machine-bottom-line"><span>SELECCIÓN POR NECESIDAD</span><span>DISPENSADO AUTOMÁTICO</span></div>
+</div>
+</section>
+
+<section id="funciona">
+<div class="section-head">
+<span class="eyebrow">Para las familias</span>
+<h2>¿Cómo funciona?</h2>
+<p>Pensado para que un estudiante lo use solo, en el tiempo de un recreo, sin complicaciones.</p>
+</div>
+<div class="steps">
+<div class="step"><div class="num">1</div><p>Introduce una moneda en la máquina.</p></div>
+<div class="step"><div class="num">2</div><p>Selecciona la necesidad que mejor te representa en ese momento.</p></div>
+<div class="step"><div class="num">3</div><p>La máquina dispensa automáticamente el snack recomendado para esa necesidad.</p></div>
+</div>
+</section>
+
+<section id="opciones">
+<div class="section-head">
+<span class="eyebrow">Opciones disponibles</span>
+<h2>Cuatro necesidades, cuatro snacks</h2>
+<p>Cada botón de la máquina corresponde a un tipo de necesidad, no a un producto suelto. Precios referenciales para la propuesta:</p>
+</div>
+<div class="options-grid">
+  <div class="option-card">
+    <div class="head"><span class="ic">📚</span><h3>Concentrarme</h3></div>
+    <div class="arrow">→ Mix de frutos secos</div>
+    <ul>
+      <li>Almendras, nueces y pasas</li>
+      <li>Maní tostado con semillas de girasol</li>
+    </ul>
+    <span class="price-tag">S/ 3.00 aprox.</span>
+  </div>
+  <div class="option-card">
+    <div class="head"><span class="ic">⚡</span><h3>Más energía</h3></div>
+    <div class="arrow">→ Barra de cereal</div>
+    <ul>
+      <li>Avena con miel</li>
+      <li>Granola con chocolate amargo</li>
+    </ul>
+    <span class="price-tag">S/ 2.50 aprox.</span>
+  </div>
+  <div class="option-card">
+    <div class="head"><span class="ic">🏃</span><h3>Después del deporte</h3></div>
+    <div class="arrow">→ Barra de proteína</div>
+    <ul>
+      <li>Proteína de maní</li>
+      <li>Proteína de quinua</li>
+    </ul>
+    <span class="price-tag">S/ 4.00 aprox.</span>
+  </div>
+  <div class="option-card">
+    <div class="head"><span class="ic">🍎</span><h3>Snack ligero</h3></div>
+    <div class="arrow">→ Fruta deshidratada</div>
+    <ul>
+      <li>Mango o plátano deshidratado</li>
+      <li>Manzana deshidratada</li>
+    </ul>
+    <span class="price-tag">S/ 3.00 aprox.</span>
+  </div>
+</div>
+</section>
+
+<section id="diferente">
+<div class="section-head">
+<span class="eyebrow">La propuesta</span>
+<h2>Accesible, renovable e innovadora</h2>
+<p>NutriGo no es una máquina expendedora más: cada decisión responde a un problema real del colegio.</p>
+</div>
+<div class="why-grid">
+  <div class="why-card">
+    <div class="mark a">📍</div>
+    <h3>Accesible</h3>
+    <p>Pensada para el bolsillo y el tiempo real de un estudiante.</p>
+    <ul>
+      <li>Ubicada en zonas de alto tránsito del colegio</li>
+      <li>Precios accesibles para el gasto escolar diario</li>
+      <li>Uso simple: moneda, selección, listo</li>
+    </ul>
+  </div>
+  <div class="why-card">
+    <div class="mark b">♻️</div>
+    <h3>Renovable</h3>
+    <p>Diseñada para dejar la menor huella posible.</p>
+    <ul>
+      <li>Panel solar que cubre parte de su consumo eléctrico</li>
+      <li>Empaques biodegradables o retornables</li>
+      <li>Snacks de baja necesidad de refrigeración, menor gasto energético</li>
+    </ul>
+  </div>
+  <div class="why-card">
+    <div class="mark c">💡</div>
+    <h3>Innovadora</h3>
+    <p>Organiza por necesidad, no solo por producto.</p>
+    <ul>
+      <li>Botones por estado (concentración, energía, recuperación, snack ligero)</li>
+      <li>Ayuda a elegir de forma más consciente, no solo por antojo</li>
+      <li>Fácil de entender para cualquier estudiante, sin instrucciones largas</li>
+    </ul>
+  </div>
+</div>
+
+<div class="diff-banner">
+  <p>A diferencia de una máquina expendedora tradicional, <strong>NutriGo organiza los snacks según la necesidad del estudiante</strong> y no únicamente por el producto — favoreciendo una elección más consciente y saludable.</p>
+</div>
+</section>
+
+<section id="equipo">
+<div class="team-section">
+  <div class="section-head">
+    <span class="eyebrow">El equipo detrás de NutriGo</span>
+    <h2>Equipo Supernutris</h2>
+    <p>Proyecto escolar desarrollado por:</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card"><div class="avatar">VL</div><div class="name">Vania Lescano</div></div>
+    <div class="team-card"><div class="avatar">KA</div><div class="name">Khaterinne Avendaño</div></div>
+    <div class="team-card"><div class="avatar">MR</div><div class="name">Matías Ruvina</div></div>
+    <div class="team-card"><div class="avatar">JI</div><div class="name">Jheremy Infante</div></div>
+  </div>
+  <div class="grade-tag">GRADO 8.° D</div>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">NutriGo · Proyecto escolar de alimentación saludable</div></footer>
+</body>
+</html>
